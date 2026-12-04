@@ -793,3 +793,18 @@ curve (it may be lower). Old leaderboard scores came from the old point rules.
   Screen readers read the coin as "gold".
 - The HP potion's rising price now updates only the number; the coin stays
   in front of it (`updateHpPotionPrice()` in `public/js/core/feedback.js`).
+
+## Changelog — HOW TO PLAY in battle
+
+- A **HOW TO PLAY** button now hangs under the special-skill tab in battle
+  (top left), with a pixel "?" icon. The skill tab and the button share one
+  column, `.hud-left-stack` (`public/pages/game.html`,
+  `public/css/game/hud.css`).
+- It opens the How to Play guide **over the battle** instead of switching
+  screens, which would end the current question: the question timer pauses,
+  the battle keys (A–D, 1–4, Enter) are off, and the hero step shows the hero
+  being played. CLOSE, GOT IT or Esc goes back to the same question and the
+  timer carries on (`openTutorialFromBattle()` and `isTutorialOverBattle()`
+  in `public/js/screens/tutorial.js`, the `.in-battle` style in
+  `public/css/screens/tutorial.css`, the key block in
+  `public/js/core/events.js`).

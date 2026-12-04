@@ -175,7 +175,9 @@ function tutorialStep(delta){
 
 // onFinish runs when the player finishes or skips. fromMenu=true when they
 // opened it themselves (HOW TO PLAY) rather than on the way into a battle.
-function openTutorial(onFinish,fromMenu){
+// overBattle=true: the guide opens over the battle without leaving it
+// (openTutorialFromBattle() below).
+function openTutorial(onFinish,fromMenu,overBattle){
     tutorialOnFinish=onFinish||null;
     tutorialFinishLabel=fromMenu?'GOT IT':'START BATTLE';
     tutorialIndex=0;
@@ -183,7 +185,7 @@ function openTutorial(onFinish,fromMenu){
     if(hide)hide.checked=isTutorialHidden();
     var skip=document.getElementById('tutorial-skip');
     if(skip)skip.textContent=fromMenu?'CLOSE':'SKIP';
-    showScreen('tutorial-screen');
+    if(!overBattle)showScreen('tutorial-screen');
     renderTutorialStep();
     var next=document.getElementById('tutorial-next');
     if(next)next.focus();
@@ -214,9 +216,31 @@ function openTutorialFromTitle(){
     openTutorial(function(){showScreen('title-screen');},true);
 }
 
+// HOW TO PLAY under the special skill, in battle. Switching screens would end
+// the question (showScreen() clears it), so the guide opens over the fight
+// instead, with the question timer paused until the player closes it.
+function openTutorialFromBattle(){
+    var screen=document.getElementById('tutorial-screen');
+    var game=document.getElementById('game-screen');
+    if(!screen||!game||!game.classList.contains('active')||isTutorialOverBattle())return;
+    tutorialHeroOverview=false; // the hero step shows the hero being played
+    if(typeof pauseTimer==='function')pauseTimer();
+    screen.classList.add('in-battle');
+    openTutorial(function(){
+        screen.classList.remove('in-battle');
+        if(typeof resumeTimer==='function')resumeTimer();
+        var btn=document.getElementById('hud-howto-btn');if(btn)btn.focus();
+    },true,true);
+}
+
+function isTutorialOverBattle(){
+    var screen=document.getElementById('tutorial-screen');
+    return !!screen&&screen.classList.contains('in-battle');
+}
+
 document.addEventListener('keydown',function(e){
     var screen=document.getElementById('tutorial-screen');
-    if(!screen||!screen.classList.contains('active'))return;
+    if(!screen||!(screen.classList.contains('active')||screen.classList.contains('in-battle')))return;
     var tag=(e.target&&e.target.tagName)||'';
     if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
     if(e.key==='ArrowRight'){e.preventDefault();tutorialStep(1);}

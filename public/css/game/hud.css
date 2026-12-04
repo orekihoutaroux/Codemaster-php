@@ -41,6 +41,16 @@
 @keyframes hudSkillShine{from{background-position:200% 0;}to{background-position:0 0;}}
 @media(prefers-reduced-motion:reduce){.hud-skill.ready,.hud-skill.ready .hud-skill-fill{animation:none;}}
 
+/* ---- The skill tab and HOW TO PLAY under it share one column (top left) ---- */
+.hud-left-stack{position:absolute;top:calc(100% + 4px);left:14px;z-index:21;display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:292px;}
+.hud-left-stack .hud-skill{position:relative;top:auto;left:auto;width:100%;}
+.hud-howto-btn{display:flex;align-items:center;gap:8px;margin:0;padding:7px 12px 7px 9px;cursor:pointer;
+    font-family:var(--pixel-font);font-size:calc(10px * var(--text-scale,1));letter-spacing:1px;line-height:1;color:#dfe3ff;text-shadow:1px 1px 0 #000;
+    background:linear-gradient(180deg,#161b3c 0%,#0b0e22 100%);border:2px solid #2c3366;border-radius:5px;box-shadow:0 3px 0 rgba(0,0,0,.45);transition:transform .1s,border-color .1s,color .1s;}
+.hud-howto-icon{width:10px;height:15px;flex-shrink:0;display:block;color:#f5c842;filter:drop-shadow(1px 1px 0 #000);}
+.hud-howto-btn:hover{border-color:#f5c842;color:#fff3b0;transform:translateY(1px);}
+.hud-howto-btn:active{transform:translateY(2px);}
+.hud-howto-btn:focus-visible{outline:2px solid #fff;outline-offset:2px;}
 /* ---- SHOP: a gold tab hanging under SETTINGS (top right) ----
    right: the header's side padding, so its right edge lines up with SETTINGS. */
 .hud-shop-btn{position:absolute;top:calc(100% + 4px);right:14px;z-index:21;display:flex;align-items:center;justify-content:center;gap:10px;min-width:196px;margin:0;padding:11px 22px 12px;cursor:pointer;
@@ -63,6 +73,9 @@
     .hud-skill-track{height:7px;}
     .hud-shop-btn{right:10px;min-width:0;width:min(180px,calc(45% - 14px));padding:9px 10px 10px;font-size:calc(13px * var(--text-scale,1));letter-spacing:2px;gap:7px;}
     .hud-shop-icon{width:16px;height:19px;margin:-2px 0;}
+    .hud-left-stack{left:10px;width:min(250px,calc(55% - 14px));gap:5px;}
+    .hud-howto-btn{gap:6px;padding:5px 9px 5px 7px;font-size:calc(8px * var(--text-scale,1));}
+    .hud-howto-icon{width:8px;height:12px;}
 }
 
 .lex-hud-center{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}

@@ -35,16 +35,22 @@
              Special skill, under the player profile: charges +25% per correct
              answer; glows and can be clicked when ready
              (updateCharacterStatsUI() in js/game/battle.js). -->
-        <button type="button" class="hud-skill" id="character-special-btn" onclick="useCharacterSpecial()" disabled title="Answer correctly to charge your hero skill.">
-            <span class="hud-skill-icon" id="character-special-icon" aria-hidden="true"></span>
-            <span class="hud-skill-main">
-                <span class="hud-skill-top">
-                    <span class="hud-skill-name" id="character-special-name">SPECIAL</span>
-                    <span class="hud-skill-state" id="character-special-state">0%</span>
+        <div class="hud-left-stack">
+            <button type="button" class="hud-skill" id="character-special-btn" onclick="useCharacterSpecial()" disabled title="Answer correctly to charge your hero skill.">
+                <span class="hud-skill-icon" id="character-special-icon" aria-hidden="true"></span>
+                <span class="hud-skill-main">
+                    <span class="hud-skill-top">
+                        <span class="hud-skill-name" id="character-special-name">SPECIAL</span>
+                        <span class="hud-skill-state" id="character-special-state">0%</span>
+                    </span>
+                    <span class="hud-skill-track"><span class="hud-skill-fill" id="character-special-charge-fill" style="width:0%"></span></span>
                 </span>
-                <span class="hud-skill-track"><span class="hud-skill-fill" id="character-special-charge-fill" style="width:0%"></span></span>
-            </span>
-        </button>
+            </button>
+            <!-- HOW TO PLAY under the skill: opens the guide over the battle and
+                 pauses the question timer (openTutorialFromBattle() in
+                 js/screens/tutorial.js). -->
+            <button type="button" class="hud-howto-btn" id="hud-howto-btn" onclick="openTutorialFromBattle()" title="How to play (the question timer pauses)"><svg class="hud-howto-icon" viewBox="0 0 6 9" aria-hidden="true" shape-rendering="crispEdges" fill="currentColor"><rect x="1" y="0" width="1" height="1"/><rect x="2" y="0" width="1" height="1"/><rect x="3" y="0" width="1" height="1"/><rect x="4" y="0" width="1" height="1"/><rect x="0" y="1" width="1" height="1"/><rect x="1" y="1" width="1" height="1"/><rect x="4" y="1" width="1" height="1"/><rect x="5" y="1" width="1" height="1"/><rect x="4" y="2" width="1" height="1"/><rect x="5" y="2" width="1" height="1"/><rect x="3" y="3" width="1" height="1"/><rect x="4" y="3" width="1" height="1"/><rect x="2" y="4" width="1" height="1"/><rect x="3" y="4" width="1" height="1"/><rect x="2" y="5" width="1" height="1"/><rect x="3" y="5" width="1" height="1"/><rect x="2" y="7" width="1" height="1"/><rect x="3" y="7" width="1" height="1"/><rect x="2" y="8" width="1" height="1"/><rect x="3" y="8" width="1" height="1"/></svg><span>HOW TO PLAY</span></button>
+        </div>
         <!-- Shop, hanging under SETTINGS (right edges lined up): buy items and
              drink your potions (overlays/shop.html). The icon is a pixel potion. -->
         <button type="button" class="hud-shop-btn" id="shop-btn" onclick="openShop()" title="Open the shop (buy items, drink your potions)"><svg class="hud-shop-icon" viewBox="0 0 10 12" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path fill="#b5732f" d="M3 0h4v1h-4zM3 1h4v1h-4z"/><path fill="#3b2200" d="M3 2h4v1h-4zM3 3h1v1h-1zM6 3h1v1h-1zM3 4h1v1h-1zM6 4h1v1h-1zM2 5h1v1h-1zM7 5h1v1h-1zM1 6h1v1h-1zM8 6h1v1h-1zM1 7h1v1h-1zM8 7h1v1h-1zM1 8h1v1h-1zM8 8h1v1h-1zM1 9h1v1h-1zM8 9h1v1h-1zM2 10h1v1h-1zM7 10h1v1h-1zM3 11h4v1h-4z"/><path fill="#e8f6ff" d="M4 3h2v1h-2zM4 4h2v1h-2zM3 5h4v1h-4zM2 6h1v1h-1zM2 7h1v1h-1z"/><path fill="#e8364f" d="M3 6h5v1h-5zM4 7h4v1h-4zM2 8h1v1h-1zM4 8h4v1h-4zM2 9h5v1h-5zM3 10h3v1h-3z"/><path fill="#ff9db0" d="M3 7h1v1h-1zM3 8h1v1h-1z"/><path fill="#a81c34" d="M7 9h1v1h-1zM6 10h1v1h-1z"/></svg>SHOP</button>

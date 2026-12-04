@@ -16,6 +16,7 @@ function areBattleShortcutsBlocked(e){
     var game=document.getElementById('game-screen');
     if(!game||!game.classList.contains('active'))return true;
     if(document.querySelector('.death-overlay'))return true;
+    if(typeof isTutorialOverBattle==='function'&&isTutorialOverBattle())return true;
     return GAME_BLOCKING_OVERLAY_IDS.some(isOverlayOpen);
 }
 
