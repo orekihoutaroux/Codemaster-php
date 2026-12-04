@@ -4,11 +4,13 @@
               improvements.
      Functions: openShop(), closeShop(), usePotion(), buyShopItem(),
                 refreshShopGold(), updatePotionDisplay()
+     Gold amounts end in a pixel gold coin (.gold-coin in
+     css/overlays/account-and-shop.css) instead of the letter g.
      ======================================================================== -->
 <div id="shop-overlay" class="shop-overlay" style="display:none;">
     <div class="shop-box">
         <div class="shop-title">DUNGEON SHOP</div>
-        <div class="shop-gold">Your Gold: <span id="shop-gold-display">0</span>g</div>
+        <div class="shop-gold">Your Gold: <span id="shop-gold-display">0</span><span class="gold-coin" role="img" aria-label="gold"></span></div>
         <!-- Potions you own (start with 2, +1 after every boss): free to drink -->
         <div class="shop-my-potions" id="shop-my-potions">
             <span class="shop-my-potions-icon" aria-hidden="true">&#9829;</span>
@@ -22,32 +24,32 @@
             <div class="shop-item" onclick="buyShopItem('buy_potion',15)">
                 <div class="shop-item-icon" style="color:#4ecca3;">&#9829;</div>
                 <div class="shop-item-name">HP Potion</div>
-                <div class="shop-item-desc">Heal +30 HP instantly &middot; +10g each buy this floor</div>
-                <div class="shop-item-cost" id="shop-hp-potion-cost">15g</div>
+                <div class="shop-item-desc">Heal +30 HP instantly &middot; +10<span class="gold-coin" role="img" aria-label="gold"></span> each buy this floor</div>
+                <div class="shop-item-cost"><span id="shop-hp-potion-cost">15</span><span class="gold-coin" role="img" aria-label="gold"></span></div>
             </div>
             <div class="shop-item" onclick="buyShopItem('buy_def_potion',20)">
                 <div class="shop-item-icon" style="color:#5599ff;">&#9730;</div>
                 <div class="shop-item-name">DEF Potion</div>
                 <div class="shop-item-desc">-50% damage for 3 turns</div>
-                <div class="shop-item-cost">20g</div>
+                <div class="shop-item-cost">20<span class="gold-coin" role="img" aria-label="gold"></span></div>
             </div>
             <div class="shop-item" onclick="buyShopItem('buy_gold_potion',25)">
                 <div class="shop-item-icon" style="color:#f5c842;">&#9733;</div>
                 <div class="shop-item-name">Gold Potion</div>
                 <div class="shop-item-desc">+100% gold for 3 turns</div>
-                <div class="shop-item-cost">25g</div>
+                <div class="shop-item-cost">25<span class="gold-coin" role="img" aria-label="gold"></span></div>
             </div>
             <div class="shop-item" onclick="buyShopItem('buy_crit_potion',30)">
                 <div class="shop-item-icon" style="color:#e94560;">&#9889;</div>
                 <div class="shop-item-name">Crit Potion</div>
                 <div class="shop-item-desc">+40% crit chance for 3 turns</div>
-                <div class="shop-item-cost">30g</div>
+                <div class="shop-item-cost">30<span class="gold-coin" role="img" aria-label="gold"></span></div>
             </div>
             <div class="shop-item" onclick="buyShopItem('buy_time_potion',20)">
                 <div class="shop-item-icon" style="color:#aa88ff;">&#9202;</div>
                 <div class="shop-item-name">Time Potion</div>
                 <div class="shop-item-desc">+10s timer for 3 turns</div>
-                <div class="shop-item-cost">20g</div>
+                <div class="shop-item-cost">20<span class="gold-coin" role="img" aria-label="gold"></span></div>
             </div>
         </div>
         <div class="shop-buffs" id="shop-buffs"></div>

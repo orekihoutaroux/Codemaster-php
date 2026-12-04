@@ -70,3 +70,8 @@
 .shop-close{font-family:var(--pixel-font);font-size:calc(10px * var(--text-scale,1));padding:10px 24px;background:var(--accent);color:#fff;border:none;box-shadow:0 3px 0 #aa2244;cursor:pointer;display:block;margin:12px auto 0;transition:all 0.1s;}
 .shop-close:hover{transform:translateY(-2px);}
 .shop-close:active{transform:translateY(2px);box-shadow:0 1px 0 #aa2244;}
+
+/* Pixel gold coin after every gold amount in the shop (overlays/shop.html),
+   in place of the letter g. Sized with the text around it. */
+.gold-coin{display:inline-block;width:.95em;height:.95em;margin-left:.22em;vertical-align:-.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%236b3f00' d='M2 0h6v1H2zM1 1h1v1H1zM8 1h1v1H8zM0 2h1v6H0zM9 2h1v6H9zM1 8h1v1H1zM8 8h1v1H8zM2 9h6v1H2z'/%3E%3Cpath fill='%23f5c842' d='M2 1h6v1H2zM1 2h8v6H1zM2 8h6v1H2z'/%3E%3Cpath fill='%23fff3a0' d='M2 1h2v1H2zM1 2h1v2H1zM2 2h1v1H2z'/%3E%3Cpath fill='%23d99a12' d='M8 4h1v4H8zM3 8h5v1H3zM7 7h1v1H7z'/%3E%3Cpath fill='%23c27f0a' d='M4 3h2v4H4z'/%3E%3Cpath fill='%23fff3a0' d='M4 3h1v1H4z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(0,0,0,.55));}
+.shop-item-desc .gold-coin{margin-right:.1em;}

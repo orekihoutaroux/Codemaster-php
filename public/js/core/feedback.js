@@ -52,7 +52,7 @@ function updatePotionDisplay(){
 // The shop's HP potion costs more for each one bought on this floor.
 function updateHpPotionPrice(){
     var el=document.getElementById('shop-hp-potion-cost');
-    if(el)el.textContent=getHpPotionPrice()+'g';
+    if(el)el.textContent=getHpPotionPrice(); // the gold coin icon follows it in shop.html
 }
 function refreshShopGold(){
     var el=document.getElementById('shop-gold-display');if(el)el.textContent=gold;
