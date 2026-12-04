@@ -785,10 +785,11 @@ curve (it may be lower). Old leaderboard scores came from the old point rules.
 
 ## Changelog — Gold coin icon in the shop
 
-- In the **DUNGEON SHOP**, every gold amount ends in a small pixel-art gold
-  coin instead of the letter "g": your gold, the five prices and the HP
-  potion's "+10 each buy" note (`overlays/shop.html`; the `.gold-coin` icon in
-  `public/css/overlays/account-and-shop.css`, drawn as an inline SVG). Screen
-  readers read the coin as "gold".
+- In the **DUNGEON SHOP**, every gold amount starts with a chunky pixel-art
+  gold coin instead of ending in the letter "g": your gold, the five prices
+  and the HP potion's "+10 each buy" note (`overlays/shop.html`; the
+  `.gold-coin` icon in `public/css/overlays/account-and-shop.css`, an 8x8
+  pixel drawing shown at 24px, or 16px inside the potion's description).
+  Screen readers read the coin as "gold".
 - The HP potion's rising price now updates only the number; the coin stays
-  after it (`updateHpPotionPrice()` in `public/js/core/feedback.js`).
+  in front of it (`updateHpPotionPrice()` in `public/js/core/feedback.js`).

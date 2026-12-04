@@ -71,7 +71,11 @@
 .shop-close:hover{transform:translateY(-2px);}
 .shop-close:active{transform:translateY(2px);box-shadow:0 1px 0 #aa2244;}
 
-/* Pixel gold coin after every gold amount in the shop (overlays/shop.html),
-   in place of the letter g. Sized with the text around it. */
-.gold-coin{display:inline-block;width:.95em;height:.95em;margin-left:.22em;vertical-align:-.12em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' shape-rendering='crispEdges'%3E%3Cpath fill='%236b3f00' d='M2 0h6v1H2zM1 1h1v1H1zM8 1h1v1H8zM0 2h1v6H0zM9 2h1v6H9zM1 8h1v1H1zM8 8h1v1H8zM2 9h6v1H2z'/%3E%3Cpath fill='%23f5c842' d='M2 1h6v1H2zM1 2h8v6H1zM2 8h6v1H2z'/%3E%3Cpath fill='%23fff3a0' d='M2 1h2v1H2zM1 2h1v2H1zM2 2h1v1H2z'/%3E%3Cpath fill='%23d99a12' d='M8 4h1v4H8zM3 8h5v1H3zM7 7h1v1H7z'/%3E%3Cpath fill='%23c27f0a' d='M4 3h2v4H4z'/%3E%3Cpath fill='%23fff3a0' d='M4 3h1v1H4z'/%3E%3C/svg%3E") center/contain no-repeat;image-rendering:pixelated;filter:drop-shadow(0 1px 0 rgba(0,0,0,.55));}
-.shop-item-desc .gold-coin{margin-right:.1em;}
+/* Pixel gold coin in front of every gold amount in the shop
+   (overlays/shop.html), in place of the letter g. Drawn on an 8x8 grid and
+   shown at whole multiples of it (3px a pixel in prices, 2px in text) so the
+   pixels stay sharp and chunky. */
+.gold-coin{display:inline-block;flex:none;width:calc(24px * var(--text-scale,1));height:calc(24px * var(--text-scale,1));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%235a3300' d='M2 0h4v1H2zM1 1h1v1H1zM6 1h1v1H6zM0 2h1v1H0zM7 2h1v1H7zM0 3h1v1H0zM7 3h1v1H7zM0 4h1v1H0zM7 4h1v1H7zM0 5h1v1H0zM7 5h1v1H7zM1 6h1v1H1zM6 6h1v1H6zM2 7h4v1H2z'/%3E%3Cpath fill='%23f5c842' d='M4 1h2v1H4zM2 2h4v1H2zM1 3h2v1H1zM5 3h1v1H5zM1 4h2v1H1zM5 4h1v1H5zM1 5h5v1H1z'/%3E%3Cpath fill='%23fff3a0' d='M2 1h2v1H2zM1 2h1v1H1z'/%3E%3Cpath fill='%23c98a10' d='M6 2h1v1H6zM3 3h2v1H3zM6 3h1v1H6zM3 4h2v1H3zM6 4h1v1H6zM6 5h1v1H6zM2 6h4v1H2z'/%3E%3C/svg%3E") center/100% 100% no-repeat;image-rendering:pixelated;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.6));}
+.shop-gold{display:flex;align-items:center;justify-content:center;gap:8px;}
+.shop-item-cost{display:flex;align-items:center;justify-content:flex-end;gap:7px;}
+.shop-item-desc .gold-coin{width:calc(16px * var(--text-scale,1));height:calc(16px * var(--text-scale,1));vertical-align:-3px;margin:0 3px 0 1px;filter:drop-shadow(1px 1px 0 rgba(0,0,0,.6));}
