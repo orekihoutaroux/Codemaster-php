@@ -39,7 +39,8 @@ first runs. To add a file, put it in the right folder and add it to SCRIPTS.
     'overlays/settings.html',
     'overlays/admin-login.html',
     'overlays/admin.html',
-    'overlays/admin-reset-confirm.html'
+    'overlays/admin-reset-confirm.html',
+    'overlays/logout-confirm.html'
   ];
 
   var SCRIPTS = [

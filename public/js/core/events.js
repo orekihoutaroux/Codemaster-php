@@ -1,5 +1,5 @@
 // ===== KEYBOARD, PAGE LIFECYCLE, AND ACCOUNT INPUT EVENTS =====
-var GAME_BLOCKING_OVERLAY_IDS=['shop-overlay','settings-overlay','admin-login-overlay','admin-overlay','admin-reset-confirm-overlay','account-info-overlay'];
+var GAME_BLOCKING_OVERLAY_IDS=['shop-overlay','settings-overlay','admin-login-overlay','admin-overlay','admin-reset-confirm-overlay','account-info-overlay','logout-confirm-overlay'];
 
 function isOverlayOpen(id){
     var el=document.getElementById(id);
@@ -26,6 +26,10 @@ document.addEventListener('keydown',function(e){
         closeAccountInfo();
         var accountTrigger=document.getElementById('account-info-trigger');
         if(accountTrigger)accountTrigger.focus();
+        return;
+    }
+    if(isOverlayOpen('logout-confirm-overlay')){
+        if(e.key==='Escape'){e.preventDefault();cancelLogoutPlayer();}
         return;
     }
     var resetConfirm=document.getElementById('admin-reset-confirm-overlay');

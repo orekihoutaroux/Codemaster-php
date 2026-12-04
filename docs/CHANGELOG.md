@@ -771,3 +771,14 @@ curve (it may be lower). Old leaderboard scores came from the old point rules.
   `updateHomeWelcome()` in `public/js/screens/home.js`, styles in
   `public/css/screens/home-stage.css`).
 - On phones the button sits under the welcome text.
+
+## Changelog — LOG OUT asks first
+
+- **LOG OUT** on the home page now opens a confirmation ("LOG OUT?" with the
+  account name) before forgetting the player. **CANCEL**, Esc or a click
+  outside the box keeps the player logged in; CANCEL is focused first
+  (`overlays/logout-confirm.html`, loaded by `js/loader.js`;
+  `logoutPlayer()`, `cancelLogoutPlayer()` and `confirmLogoutPlayer()` in
+  `public/js/screens/account.js`; Esc in `public/js/core/events.js`). The box
+  reuses the admin confirmation's look in the welcome line's teal
+  (`public/css/screens/home-stage.css`).

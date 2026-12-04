@@ -121,10 +121,36 @@ function loginUser(){
     });
 }
 
-// LOG OUT on the home page: forget the player on this page. Their account and
-// saved progress stay on the server; the next ENTER DUNGEON asks for the
-// username and password again (enterDungeon() in js/core/audio.js).
+// LOG OUT on the home page asks first (overlays/logout-confirm.html); CANCEL,
+// Esc or a click outside the box keeps the player logged in.
+var logoutFocusReturn=null;
 function logoutPlayer(){
+    var name=playerUsername||returningPlayerName;
+    var overlay=document.getElementById('logout-confirm-overlay');
+    if(!name)return;
+    if(!overlay){confirmLogoutPlayer();return;}
+    var nameEl=document.getElementById('logout-confirm-name');if(nameEl)nameEl.textContent=name;
+    logoutFocusReturn=document.activeElement;
+    overlay.style.display='flex';
+    setTimeout(function(){var cancel=document.getElementById('logout-cancel-btn');if(cancel)cancel.focus();},0);
+}
+
+function closeLogoutConfirm(){
+    var overlay=document.getElementById('logout-confirm-overlay');
+    if(overlay)overlay.style.display='none';
+}
+
+function cancelLogoutPlayer(){
+    closeLogoutConfirm();
+    if(logoutFocusReturn&&typeof logoutFocusReturn.focus==='function')logoutFocusReturn.focus();
+    logoutFocusReturn=null;
+}
+
+// Confirmed: forget the player on this page. Their account and saved progress
+// stay on the server; the next ENTER DUNGEON asks for the username and
+// password again (enterDungeon() in js/core/audio.js).
+function confirmLogoutPlayer(){
+    closeLogoutConfirm();logoutFocusReturn=null;
     var name=playerUsername||returningPlayerName;
     if(!name)return;
     if(typeof resetRuntimeEncounter==='function')resetRuntimeEncounter();

@@ -74,6 +74,14 @@
 .home-logout-btn{font-family:var(--pixel-font);font-size:calc(9px * var(--text-scale,1));letter-spacing:.5px;line-height:1;padding:7px 10px 6px;color:#7ff0c3;background:rgba(8,10,28,.82);border:2px solid #7ff0c3;box-shadow:0 3px 0 #1d6b55;cursor:pointer;text-shadow:none;transition:transform .1s,background .1s,color .1s;}
 .home-logout-btn:hover,.home-logout-btn:focus-visible{background:#7ff0c3;color:#08101c;transform:translateY(-1px);}
 .home-logout-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1d6b55;}
+/* the LOG OUT confirmation (overlays/logout-confirm.html) reuses the admin
+   confirm box, in the welcome line's teal instead of the warning red */
+.logout-confirm-card{border-color:#7ff0c3;box-shadow:0 0 0 4px #123f35,0 22px 60px rgba(0,0,0,.72),0 0 28px rgba(127,240,195,.28);}
+.logout-confirm-card .admin-confirm-icon{background:#7ff0c3;}
+.logout-confirm-card .admin-confirm-title{color:#7ff0c3;text-shadow:2px 2px 0 #123f35;}
+.logout-confirm-card .admin-confirm-message b{color:var(--gold);}
+.logout-confirm-card #logout-confirm-btn{background:#7ff0c3;color:#08101c;box-shadow:0 3px 0 #1d6b55;}
+.logout-confirm-card #logout-confirm-btn:hover{background:#a6f7d7;}
 
 /* ---- live numbers ---- */
 .home-features{list-style:none;margin:18px 0 4px;padding:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
