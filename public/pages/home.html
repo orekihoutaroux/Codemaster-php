@@ -35,7 +35,10 @@
 
     <div class="home-play">
         <button class="start-btn" id="enter-dungeon-btn" onclick="enterDungeon()">ENTER DUNGEON</button>
-        <div id="home-welcome" class="home-welcome" hidden></div>
+        <div id="home-welcome" class="home-welcome" hidden>
+            <span id="home-welcome-text"></span>
+            <button type="button" class="home-logout-btn" id="home-logout-btn" onclick="logoutPlayer()" title="Log out of this account">LOG OUT</button>
+        </div>
     </div>
 
     <ul class="home-features" aria-label="What is inside">

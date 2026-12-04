@@ -7,7 +7,7 @@
 //     damage numbers
 //   - live numbers (questions, monsters, heroes, lessons)
 //   - the top three players from the leaderboard
-//   - a "welcome back" line for a player who exited to the title
+//   - a "welcome back" line with a LOG OUT button for a player who exited to the title
 (function(){
 'use strict';
 
@@ -276,11 +276,14 @@ window.renderHomeTopCoders=function(){
     }).catch(function(){box.hidden=true;});
 };
 
+// The welcome line, with its LOG OUT button (logoutPlayer() in
+// js/screens/account.js), shows only while a player is logged in on the page.
 window.updateHomeWelcome=function(){
     var el=document.getElementById('home-welcome');if(!el)return;
     var name=typeof returningPlayerName==='string'?returningPlayerName:'';
+    var text=document.getElementById('home-welcome-text');
     el.hidden=!name;
-    el.textContent=name?'Welcome back, '+name+'. Your run is saved.':'';
+    if(text)text.textContent=name?'Welcome back, '+name+'. Your run is saved.':'';
 };
 
 function refreshHome(){

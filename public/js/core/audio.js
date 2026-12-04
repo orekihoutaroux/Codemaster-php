@@ -413,7 +413,7 @@ function enterDungeon(){
         if(door)door.classList.remove('door-knocking');
         enteringDungeon=false;
         // Still logged in on this page (back home after dying or EXIT TO
-        // TITLE): no second login. The run was already reset, so go straight
+        // TITLE) and not logged out on the home page: no second login. The run was already reset, so go straight
         // to hero select for a new run, with the last hero already selected.
         if(playerUsername){
             if(typeof resetRuntimeEncounter==='function')resetRuntimeEncounter();

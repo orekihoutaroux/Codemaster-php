@@ -121,6 +121,30 @@ function loginUser(){
     });
 }
 
+// LOG OUT on the home page: forget the player on this page. Their account and
+// saved progress stay on the server; the next ENTER DUNGEON asks for the
+// username and password again (enterDungeon() in js/core/audio.js).
+function logoutPlayer(){
+    var name=playerUsername||returningPlayerName;
+    if(!name)return;
+    if(typeof resetRuntimeEncounter==='function')resetRuntimeEncounter();
+    playerUsername='';returningPlayerName='';
+    playerRole='Student';playerYearLevel='';playerBlock='';
+    selectedChar=null;playerProgression=null;
+    if(typeof setHeroReselectMode==='function')setHeroReselectMode(false);
+    applyStateObject(getDefaultState()); // nothing is saved: nobody is logged in now
+    localStorage.removeItem(ACTIVE_PLAYER_SESSION_KEY);
+    document.body.removeAttribute('data-active-player');
+    ['username-input','password-input'].forEach(function(id){var f=document.getElementById(id);if(f)f.value='';});
+    if(typeof clearPasswordConfirm==='function')clearPasswordConfirm();
+    var roleField=document.getElementById('role-select');if(roleField)roleField.value='Student';
+    ['year-level-select','block-select'].forEach(function(id){var f=document.getElementById(id);if(f)f.value='';});
+    syncUiFromState();
+    if(typeof updateHomeWelcome==='function')updateHomeWelcome();
+    showToast('Logged out of '+name+'.','info');
+    var enter=document.getElementById('enter-dungeon-btn');if(enter)enter.focus();
+}
+
 // After RESTART GAME: the player is signed in and the run was already reset,
 // so only the chosen hero's stats need applying before the battle starts.
 function startNewRunWithHero(){

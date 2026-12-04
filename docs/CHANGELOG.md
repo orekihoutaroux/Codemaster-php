@@ -759,3 +759,15 @@ curve (it may be lower). Old leaderboard scores came from the old point rules.
   select for a new run ("NEW RUN: PICK A HERO"), with the last hero already
   selected (`enterDungeon()` in `public/js/core/audio.js`).
 - Reloading the page still asks for the login, as before.
+
+## Changelog — LOG OUT on the home page
+
+- The home page's "Welcome back, <name>. Your run is saved." line now has a
+  **LOG OUT** button. It forgets the player on this page: the welcome line
+  goes away, and the next **ENTER DUNGEON** opens an empty login form instead
+  of going straight to hero select. The account and its saved progress stay on
+  the server, so logging back in works as before (`logoutPlayer()` in
+  `public/js/screens/account.js`, the button in `public/pages/home.html`,
+  `updateHomeWelcome()` in `public/js/screens/home.js`, styles in
+  `public/css/screens/home-stage.css`).
+- On phones the button sits under the welcome text.

@@ -68,7 +68,12 @@
 .home-play{display:flex;flex-direction:column;align-items:center;margin-top:22px;}
 #title-screen #enter-dungeon-btn{margin-top:0;padding:20px 56px;font-size:calc(17px * var(--text-scale,1));animation:homeCtaGlow 2.4s ease-in-out infinite;}
 @keyframes homeCtaGlow{0%,100%{box-shadow:0 5px 0 #aa2244,0 0 18px rgba(233,69,96,.3);}50%{box-shadow:0 5px 0 #aa2244,0 0 34px rgba(233,69,96,.62);}}
-.home-welcome{margin-top:10px;font-size:calc(14px * var(--text-scale,1));font-weight:700;color:#7ff0c3;text-shadow:0 2px 6px rgba(0,0,0,.8);}
+.home-welcome{margin-top:10px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px;font-size:calc(14px * var(--text-scale,1));font-weight:700;color:#7ff0c3;text-shadow:0 2px 6px rgba(0,0,0,.8);}
+.home-welcome[hidden]{display:none;}
+/* LOG OUT beside the welcome line: a small pixel button in the line's colour */
+.home-logout-btn{font-family:var(--pixel-font);font-size:calc(9px * var(--text-scale,1));letter-spacing:.5px;line-height:1;padding:7px 10px 6px;color:#7ff0c3;background:rgba(8,10,28,.82);border:2px solid #7ff0c3;box-shadow:0 3px 0 #1d6b55;cursor:pointer;text-shadow:none;transition:transform .1s,background .1s,color .1s;}
+.home-logout-btn:hover,.home-logout-btn:focus-visible{background:#7ff0c3;color:#08101c;transform:translateY(-1px);}
+.home-logout-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #1d6b55;}
 
 /* ---- live numbers ---- */
 .home-features{list-style:none;margin:18px 0 4px;padding:0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
